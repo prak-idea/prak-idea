@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prak-idea in 3D</title>
+<style>body{margin:0;background:#0b1020;color:#e8ecf8;font:15px system-ui;overflow:hidden}
+#h{position:fixed;top:16px;left:16px;right:16px;pointer-events:none}h1{margin:0;font-size:22px}a{color:#7dd3fc}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="h"><h1>prak-idea · repository city</h1><div id="s">Loading repositories…</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const USER='prak-idea', status=document.getElementById('s');
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,500);
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(devicePixelRatio);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+scene.background=new THREE.Color(0x0b1020);
+scene.add(new THREE.HemisphereLight(0xbfd8ff,0x202030,2));
+const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(5,12,8);scene.add(sun);
+const ctl=new OrbitControls(cam,r.domElement);ctl.autoRotate=true;ctl.autoRotateSpeed=.8;ctl.enableDamping=true;
+const towers=[], colors={Python:0x4f8fd9,'Jupyter Notebook':0xf59e42,JavaScript:0xf1e05a,HTML:0xe34c26,TypeScript:0x3178c6,R:0x7c5cff};
+function label(text){const c=document.createElement('canvas');c.width=512;c.height=64;const x=c.getContext('2d');
+ x.font='28px system-ui';x.fillStyle='#e8ecf8';x.textAlign='center';x.fillText(text.slice(0,32),256,42);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.material.transparent=true;s.scale.set(3,.375,1);return s;}
+async function load(){
+ const res=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`);
+ if(!res.ok) throw new Error(`GitHub returned ${res.status}`);
+ const repos=await res.json();
+ if(!repos.length){status.textContent='No public repositories yet.';return;}
+ const n=Math.ceil(Math.sqrt(repos.length));
+ repos.forEach((p,i)=>{const h=1+Math.log2(1+p.size/50)*.6+p.stargazers_count*.3;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(1.4,h,1.4),new THREE.MeshStandardMaterial({color:colors[p.language]||0x8b95ad}));
+  m.position.set((i%n-(n-1)/2)*3,h/2,(Math.floor(i/n)-(n-1)/2)*3);m.userData=p;scene.add(m);towers.push(m);
+  const l=label(p.name);l.position.set(m.position.x,h+.4,m.position.z);scene.add(l);});
+ scene.add(new THREE.GridHelper(n*3+3,n+1,0x334066,0x1c2440));
+ cam.position.set(n*2.5,n*2+4,n*3+5);ctl.target.set(0,1,0);
+ status.textContent=`${repos.length} public repos · drag to rotate · tap a tower to open it`;
+}
+load().catch(e=>status.innerHTML=`Could not load repositories (${e.message}). <a style="pointer-events:auto" href="https://github.com/${USER}">Open GitHub</a>`);
+const ray=new THREE.Raycaster();let down;
+r.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+r.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+ ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);
+ const hit=ray.intersectObjects(towers)[0];if(hit)location.href=hit.object.userData.html_url;});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam);});
+</script></body></html>

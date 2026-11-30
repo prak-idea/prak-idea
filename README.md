@@ -14,3 +14,10 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+# Hi, I'm Prakhar Rai
+
+Finance + Data Science.
+
+![3D contribution graph](./profile-3d-contrib/profile-night-rainbow.svg)
+
+**[Explore my repositories in 3D](https://prak-idea.github.io/prak-idea/)**
