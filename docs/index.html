@@ -2,10 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>prak-idea in 3D</title>
 <style>body{margin:0;background:#0b1020;color:#e8ecf8;font:15px system-ui;overflow:hidden}
+#nav{position:fixed;bottom:12px;left:12px;right:12px;max-height:38vh;overflow:auto;background:#121a33e6;border-radius:12px;padding:10px 14px}#nav summary{cursor:pointer;font-weight:600}#nav h3{margin:10px 0 4px;font-size:14px}#nav ul{margin:0;padding-left:18px}
 #h{position:fixed;top:16px;left:16px;right:16px;pointer-events:none}h1{margin:0;font-size:22px}a{color:#7dd3fc}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="h"><h1>prak-idea · repository city</h1><div id="s">Loading repositories…</div></div>
+<details id="nav"><summary>Prakhar Rai · Finance + Data Science (tap for details)</summary>
+<h3>Education</h3><ul><li>PGDM (Finance), Great Lakes Institute of Management, Chennai (2025–2027)</li><li>B.Sc. (Hons.) Data Science &amp; AI Engineering, IIT Guwahati (2023–2027)</li><li>B.Com, Amity University</li></ul>
+<h3>Projects</h3><ul><li>Financial Fraud Analytics &amp; Risk Monitoring (anomaly detection, GNN)</li><li>Apple Inc. DCF valuation</li><li>TFT forecasting models</li><li>Deepfake detection</li><li>Python macro-risk dashboard</li></ul>
+<h3>Contact</h3><a href="https://www.linkedin.com/in/prakhar-r-b48512393">LinkedIn</a> · <a href="https://github.com/prak-idea">GitHub</a></details>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -20,6 +25,7 @@ const towers=[], colors={Python:0x4f8fd9,'Jupyter Notebook':0xf59e42,JavaScript:
 function label(text){const c=document.createElement('canvas');c.width=512;c.height=64;const x=c.getContext('2d');
  x.font='28px system-ui';x.fillStyle='#e8ecf8';x.textAlign='center';x.fillText(text.slice(0,32),256,42);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.material.transparent=true;s.scale.set(3,.375,1);return s;}
+cam.position.set(9,9,16);
 async function load(){
  const res=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`);
  if(!res.ok) throw new Error(`GitHub returned ${res.status}`);
@@ -41,5 +47,7 @@ r.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-dow
  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);
  const hit=ray.intersectObjects(towers)[0];if(hit)location.href=hit.object.userData.html_url;});
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
-r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam);});
+const orbit=new THREE.Group();scene.add(orbit);
+['Python','SQL','PyTorch','TensorFlow','scikit-learn','Power BI','Excel','R'].forEach((t,i,a)=>{const k=label(t),q=i/a.length*Math.PI*2;k.position.set(Math.cos(q)*7,5,Math.sin(q)*7);k.scale.set(6,.75,1);orbit.add(k);});
+r.setAnimationLoop(()=>{orbit.rotation.y+=.003;ctl.update();r.render(scene,cam);});
 </script></body></html>
