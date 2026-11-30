@@ -49,5 +49,13 @@ r.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-dow
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
 const orbit=new THREE.Group();scene.add(orbit);
 ['Python','SQL','PyTorch','TensorFlow','scikit-learn','Power BI','Excel','R'].forEach((t,i,a)=>{const k=label(t),q=i/a.length*Math.PI*2;k.position.set(Math.cos(q)*7,5,Math.sin(q)*7);k.scale.set(6,.75,1);orbit.add(k);});
-r.setAnimationLoop(()=>{orbit.rotation.y+=.003;ctl.update();r.render(scene,cam);});
+const coin=new THREE.Group();coin.position.set(0,8,0);scene.add(coin);
+fetch(`https://api.github.com/users/${USER}`).then(x=>x.ok?x.json():Promise.reject()).then(u=>new THREE.TextureLoader().load(u.avatar_url,t=>{
+ t.colorSpace=THREE.SRGBColorSpace;
+ const rim=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.6,roughness:.35});
+ const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,.3,64),rim);disc.rotation.x=Math.PI/2;coin.add(disc);
+ [0,Math.PI].forEach(a=>{const f=new THREE.Mesh(new THREE.CircleGeometry(1.65,64),new THREE.MeshBasicMaterial({map:t}));
+  f.position.z=a?-.16:.16;f.rotation.y=a;coin.add(f);});
+})).catch(()=>{});
+r.setAnimationLoop(()=>{coin.rotation.y+=.012;orbit.rotation.y+=.003;ctl.update();r.render(scene,cam);});
 </script></body></html>
