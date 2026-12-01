@@ -1,18 +1,57 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prakhar Rai</title><meta name="description" content="Prakhar Rai, AI systems engineer and Data Science & AI student at IIT Guwahati.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap"><style>
-/* Layout: single reading column, dated timeline, two-up projects */
-:root{--bg:#f3f6f8;--fg:#13222e;--mute:#516574;--line:#cfd9e0;--accent:#0b6e8a;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1820;--fg:#e4edf2;--mute:#94a9b8;--line:#263845;--accent:#58c4de;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:52rem;margin:auto;padding:3rem 20px}h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
-h1{font-size:clamp(2.8rem,10vw,5rem);letter-spacing:-.03em}h2{font-size:1.6rem;margin:4rem 0 1.2rem}h3{font-size:1.15rem}
-a{color:var(--accent)}.lead{font-size:1.25rem;max-width:36rem}.role,.when,.stack{color:var(--mute);font-size:.92rem;margin:.2rem 0}
-ol{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;border-top:1px solid var(--line);padding:1.3rem 0}li p{margin:.3rem 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}article{border-top:3px solid var(--accent);padding-top:.8rem}
-dt{font-weight:600;margin-top:.9rem}dd{margin:0;color:var(--mute)}footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;overflow-wrap:anywhere}
-@media(max-width:600px){li,.grid{grid-template-columns:1fr}li{gap:.2rem}}</style></head><body><main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;700&display=swap"><style>
+:root{--bg:#07090f;--fg:#eef1f8;--mute:#9aa4ba;--line:rgba(255,255,255,.11);--gold:#e2c58f;--ice:#7fb4ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 Manrope,system-ui,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:68rem;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:flex-end;gap:1.5rem;flex-wrap:wrap;padding:22px 0}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--fg)}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0}
+header{min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(3.2rem,12vw,8rem);font-weight:700;letter-spacing:-.045em;background:linear-gradient(100deg,#fff 30%,var(--gold) 65%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.lead{font-size:1.25rem;max-width:34rem;color:#c8d0e2;text-shadow:0 2px 14px var(--bg)}
+.btn{display:inline-block;margin:.8rem .8rem 0 0;padding:.8rem 1.5rem;border:1px solid var(--line);border-radius:99px;color:var(--fg);text-decoration:none;background:rgba(255,255,255,.04)}
+.btn.main{background:var(--gold);color:#15100a;border-color:var(--gold);font-weight:700}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:6rem 0 2rem;scroll-margin-top:2rem}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+li,article,.panel{background:linear-gradient(145deg,rgba(30,37,56,.86),rgba(13,17,28,.86));border:1px solid var(--line);border-radius:18px;padding:1.6rem;box-shadow:0 24px 50px -24px #000;backdrop-filter:blur(10px)}
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s}.tilt:hover{border-color:rgba(226,197,143,.55)}.tilt h3{transform:translateZ(28px)}
+li{display:grid;grid-template-columns:12rem 1fr;gap:1.2rem}li p,article p{margin:.35rem 0}
+.when,.stack{color:var(--gold);font-size:.9rem}.role{color:var(--mute);font-size:.92rem}h3{font-size:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+dl{margin:0;display:grid;grid-template-columns:12rem 1fr;gap:.9rem 1.2rem}dt{font-weight:700}dd{margin:0;color:var(--mute)}
+footer{margin-top:6rem;padding:3rem 0;border-top:1px solid var(--line);color:var(--mute);overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:640px){li,.grid,dl{grid-template-columns:1fr}li{gap:.3rem}dd{margin-bottom:.6rem}nav{justify-content:flex-start}}</style></head><body><canvas id="scene" aria-hidden="true"></canvas><div class="wrap"><nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav><main>
 <header><h1>Prakhar Rai</h1><p class="lead">I build AI systems: multi-agent workflows, retrieval, and LLM inference. Studying Data Science and AI Engineering at IIT Guwahati.</p>
-<p><a href="mailto:prak.r.experience@gmail.com">Email me</a> · <a href="https://linkedin.com/in/prakhar-r-b48512393">LinkedIn</a></p></header>
-<h2>Experience</h2><ol><li><p class="when">Feb – Jul 2026</p><div><h3>INXm</h3><p class="role">AI Systems &amp; Compiled Intelligence Intern · Berlin</p><p>Built a compiler pipeline that turns plain-language process descriptions into deterministic, auditable workflows, with multi-agent orchestration and Z3-based checks.</p></div></li><li><p class="when">Aug 2025 – Jan 2026</p><div><h3>Groundup.ai</h3><p class="role">Agentic AI &amp; Edge ML Engineering Intern · Singapore</p><p>Worked on maintenance agents on Jetson edge devices, temporal graph networks for failure prediction, and federated learning.</p></div></li><li><p class="when">Oct 2025 – Jan 2026</p><div><h3>Long Term Industrial Development Co.</h3><p class="role">AI Engineering Intern · part-time / project-based · Remote</p><p>Multi-agent market intelligence for agricultural pricing, with Kafka and Spark data pipelines.</p></div></li><li><p class="when">May – Aug 2025</p><div><h3>OnDeck AI</h3><p class="role">AI Research Engineer Intern · part-time / project-based · Vancouver</p><p>Long-video understanding pipeline for maritime surveillance footage, without per-task fine-tuning.</p></div></li><li><p class="when">Feb – Jul 2025</p><div><h3>MarvelX</h3><p class="role">AI Agent Engineer Intern · part-time / project-based · Amsterdam</p><p>Multi-agent insurance claims automation, hybrid retrieval over policy documents, and graph-based fraud detection.</p></div></li><li><p class="when">Feb – Apr 2025</p><div><h3>turbopuffer</h3><p class="role">Distributed Systems &amp; ML Engineering Intern · part-time / project-based · Ottawa</p><p>Hybrid sparse-dense retrieval indexing in Rust and tiered vector storage.</p></div></li></ol><h2>Projects</h2><div class="grid"><article><h3>Formal verification with agents</h3><p>Agents that write formal properties for RISC-V designs and check them with Z3.</p><p class="stack">Python · LangGraph · Z3 · TLA+</p></article><article><h3>Vision-language model training</h3><p>Parallel training of a vision-language model across multiple GPUs.</p><p class="stack">PyTorch · DeepSpeed · Megatron-LM</p></article><article><h3>3D Gaussian splatting for robotics</h3><p>Scene reconstruction from monocular video, with open-vocabulary detection and ROS2 integration.</p><p class="stack">PyTorch · CUDA · TensorRT</p></article><article><h3>GPU kernel optimisation agent</h3><p>An agent that proposes CUDA kernel changes and validates them with profiler feedback.</p><p class="stack">Python · CUDA · Triton · vLLM</p></article></div><h2>Skills</h2><dl><dt>Agents &amp; LLMs</dt><dd>LangGraph, CrewAI, ReAct, LoRA/QLoRA, vLLM, TensorRT-LLM</dd><dt>Languages</dt><dd>Python, C/C++, CUDA, Rust, SQL, R</dd><dt>Deep learning</dt><dd>PyTorch, TensorFlow, JAX, DeepSpeed, OpenCV</dd><dt>Systems &amp; data</dt><dd>Docker, Kubernetes, Kafka, Spark, Redis, PostgreSQL, Qdrant</dd></dl>
-<h2>Education</h2><p><b>BSc (Hons.), Data Science and AI Engineering</b><br>Indian Institute of Technology, Guwahati · 2023–2027</p><p><b>BCA</b><br>Manipal University, Jaipur · 2021–2024</p>
-<footer>prak.r.experience@gmail.com<br>linkedin.com/in/prakhar-r-b48512393</footer></main></body></html>
+<p><a class="btn main" href="mailto:prak.r.experience@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/prakhar-r-b48512393">LinkedIn</a></p></header>
+<h2 id="experience">Experience</h2><ol><li class="tilt"><p class="when">Feb – Jul 2026</p><div><h3>INXm</h3><p class="role">AI Systems &amp; Compiled Intelligence Intern · Berlin</p><p>Built a compiler pipeline that turns plain-language process descriptions into deterministic, auditable workflows, with multi-agent orchestration and Z3-based checks.</p></div></li><li class="tilt"><p class="when">Aug 2025 – Jan 2026</p><div><h3>Groundup.ai</h3><p class="role">Agentic AI &amp; Edge ML Engineering Intern · Singapore</p><p>Worked on maintenance agents on Jetson edge devices, temporal graph networks for failure prediction, and federated learning.</p></div></li><li class="tilt"><p class="when">Oct 2025 – Jan 2026</p><div><h3>Long Term Industrial Development Co.</h3><p class="role">AI Engineering Intern · part-time / project-based · Remote</p><p>Multi-agent market intelligence for agricultural pricing, with Kafka and Spark data pipelines.</p></div></li><li class="tilt"><p class="when">May – Aug 2025</p><div><h3>OnDeck AI</h3><p class="role">AI Research Engineer Intern · part-time / project-based · Vancouver</p><p>Long-video understanding pipeline for maritime surveillance footage, without per-task fine-tuning.</p></div></li><li class="tilt"><p class="when">Feb – Jul 2025</p><div><h3>MarvelX</h3><p class="role">AI Agent Engineer Intern · part-time / project-based · Amsterdam</p><p>Multi-agent insurance claims automation, hybrid retrieval over policy documents, and graph-based fraud detection.</p></div></li><li class="tilt"><p class="when">Feb – Apr 2025</p><div><h3>turbopuffer</h3><p class="role">Distributed Systems &amp; ML Engineering Intern · part-time / project-based · Ottawa</p><p>Hybrid sparse-dense retrieval indexing in Rust and tiered vector storage.</p></div></li></ol><h2 id="projects">Projects</h2><div class="grid"><article class="tilt"><h3>Formal verification with agents</h3><p>Agents that write formal properties for RISC-V designs and check them with Z3.</p><p class="stack">Python · LangGraph · Z3 · TLA+</p></article><article class="tilt"><h3>Vision-language model training</h3><p>Parallel training of a vision-language model across multiple GPUs.</p><p class="stack">PyTorch · DeepSpeed · Megatron-LM</p></article><article class="tilt"><h3>3D Gaussian splatting for robotics</h3><p>Scene reconstruction from monocular video, with open-vocabulary detection and ROS2 integration.</p><p class="stack">PyTorch · CUDA · TensorRT</p></article><article class="tilt"><h3>GPU kernel optimisation agent</h3><p>An agent that proposes CUDA kernel changes and validates them with profiler feedback.</p><p class="stack">Python · CUDA · Triton · vLLM</p></article></div><h2 id="skills">Skills</h2><div class="panel"><dl><dt>Agents &amp; LLMs</dt><dd>LangGraph, CrewAI, ReAct, LoRA/QLoRA, vLLM, TensorRT-LLM</dd><dt>Languages</dt><dd>Python, C/C++, CUDA, Rust, SQL, R</dd><dt>Deep learning</dt><dd>PyTorch, TensorFlow, JAX, DeepSpeed, OpenCV</dd><dt>Systems &amp; data</dt><dd>Docker, Kubernetes, Kafka, Spark, Redis, PostgreSQL, Qdrant</dd></dl></div>
+<h2 id="education">Education</h2><p><b>BSc (Hons.), Data Science and AI Engineering</b><br>Indian Institute of Technology, Guwahati · 2023–2027</p><p><b>BCA</b><br>Manipal University, Jaipur · 2021–2024</p>
+<footer>prak.r.experience@gmail.com<br>linkedin.com/in/prakhar-r-b48512393</footer></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.tilt').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*6)+'deg) rotateY('+(x*8)+'deg)'});
+ c.addEventListener('pointerleave',function(){c.style.transform=''})});
+if(!window.THREE)return;
+var cv=document.getElementById('scene'),R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=9;
+var G=new THREE.Group();S.add(G);
+function wire(r,d,col,op){var m=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(r,d)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));G.add(m);return m}
+var outer=wire(2.6,2,0x7fb4ff,.22),inner=wire(1.5,1,0xe2c58f,.55);
+var g=new THREE.IcosahedronGeometry(2.6,2);G.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.045})));
+var n=900,a=new Float32Array(n*3);for(var i=0;i<n*3;i++)a[i]=(Math.random()-.5)*26;
+var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(a,3));
+var stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0x8fa3c8,size:.025}));S.add(stars);
+var mx=0,my=0,base=1;
+function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();var wide=w>800;G.position.set(wide?2.8:.7,wide?0:2.5,0);base=wide?1:.45;G.scale.setScalar(base);if(still)draw(0)}
+function draw(t){var p=Math.min(scrollY/innerHeight,1);cv.style.opacity=1-p*.65;
+ outer.rotation.y=t*.00012+mx*.4;outer.rotation.x=my*.3;inner.rotation.y=-t*.00025;inner.rotation.x=t*.00015;
+ G.children[2].rotation.copy(outer.rotation);stars.rotation.y=t*.00002+mx*.05;stars.position.y=scrollY*.0004;R.render(S,C)}
+addEventListener('resize',size);size();
+if(still){addEventListener('scroll',function(){draw(0)});return}
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function loop(t){draw(t||0);requestAnimationFrame(loop)})();
+})();
+</script></body></html>
